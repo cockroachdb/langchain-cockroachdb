@@ -53,6 +53,9 @@ python examples/long_term_memory.py
 
 # Multi-tenancy - namespace-based tenant isolation
 python examples/multi_tenancy.py
+
+# Langfuse tracing - a retrieval agent, traced turn by turn
+python examples/langfuse_tracing.py
 ```
 
 ## Examples Overview
@@ -175,6 +178,18 @@ LangGraph long-term memory store with CockroachDB:
 Needs the `langchain` package: `pip install langchain`.
 
 **Good for**: LangGraph and Deep Agents memory, per-user data, requests to forget a user
+
+### 12. langfuse_tracing.py
+
+A retrieval agent on CockroachDB, traced with [Langfuse](https://langfuse.com):
+- Vector search and LangGraph conversation memory, both in CockroachDB
+- One trace per turn, showing the retriever call, the model call and what it cost
+- Turns grouped into a session, with a user, tags and a score
+- Runs with no API keys: fake models, and tracing switched off
+
+Needs the `langgraph` package: `pip install langgraph`. For real models and traces, also `pip install langfuse langchain langchain-openai`. When `OPENAI_API_KEY` or the Langfuse keys are in the environment the example uses them, so it calls OpenAI and sends traces.
+
+**Good for**: Seeing what a RAG agent retrieved and what each answer cost
 
 ## Next Steps
 

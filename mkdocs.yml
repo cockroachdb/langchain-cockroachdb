@@ -78,6 +78,7 @@ nav:
     - LangGraph Long-Term Memory: guides/long-term-memory.md
     - Async vs Sync: guides/async-vs-sync.md
     - Retries and Resilience: guides/resilience.md
+    - Tracing with Langfuse: guides/langfuse.md
   - Examples:
     - Overview: examples/index.md
     - Basic Usage: examples/basic-usage.md
