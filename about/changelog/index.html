@@ -1764,6 +1764,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1804,7 +1815,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1832,7 +1843,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1871,7 +1882,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1910,7 +1921,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1949,7 +1960,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_4" class="md-nav__link">
+  <a href="#fixed_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -1988,7 +1999,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed_5" class="md-nav__link">
+  <a href="#fixed_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2246,6 +2257,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2286,7 +2308,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2314,7 +2336,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2353,7 +2375,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2392,7 +2414,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2431,7 +2453,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_4" class="md-nav__link">
+  <a href="#fixed_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2470,7 +2492,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#fixed_5" class="md-nav__link">
+  <a href="#fixed_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -2657,6 +2679,10 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <ul>
 <li>Tested on CockroachDB v26.4. CI's main jobs now run on v26.4.1, next to the v25.4 minimum. On v26.4 a vector index that sets <code>min_partition_size</code> must set <code>max_partition_size</code> too, at least four times it: v26.4 enforces that ratio and rejects a minimum given alone (cockroachlabs/cockroach#13982). Earlier versions accept a minimum on its own. The vector index guide and the <code>CSPANNIndex</code> docstring now say so. The memory store's <code>cspann</code> setting already required both sizes.</li>
 </ul>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The logo in the docs header, the favicon and the README showed at about half size, because the image files were about twice as wide as the mark drawn in them. The files are now cropped to the mark.</li>
+</ul>
 <h2 id="060-2026-11-10">[0.6.0] - 2026-11-10<a class="headerlink" href="#060-2026-11-10" title="Permanent link">&para;</a></h2>
 <h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2679,7 +2705,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>A memory store semantic search takes at least 41 vectors from the C-SPANN index for its window, where it took twice the page. Finding 41 costs the index about the same as finding fewer: on a 20,000-row table it read about 10% more rows than a window of 9, in the same time. A larger window lets more filtered searches skip the exact second query.</li>
 <li>The README and the docs site use the new Cockroach Labs logo, and the docs site has a favicon that follows the system theme.</li>
 </ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A vector store search with a metadata <code>filter</code> now uses the C-SPANN index. CockroachDB uses a vector index only when every filter matches its prefix columns, so a filter made every filtered <code>similarity_search</code> and its variants, every filtered MMR search and the vector leg of every filtered hybrid search scan the table. With a usable index, the store now takes the nearest rows from the index (twice <code>k</code> plus one, and at least 41), applies the filter to them, and runs the exact search as before when fewer than <code>k</code> rows pass: always when none does, and when some do unless the window held every row of the table or namespace. The exact search returns only the store's namespace, but its plan can scan the whole table. A result that comes from the window is approximate, as every index search is, and the beam size sets how close it comes; filtered searches used to scan and were exact. In MMR search <code>fetch_k</code> takes the place of <code>k</code>, and in hybrid search so does its pool, <code>fetch_k</code> or <code>max(4 * k, 20)</code>. A usable index is on the embedding column, has the operator class of the store's distance strategy, and has no prefix column for a store without a namespace, or the namespace column as its only prefix column for a namespaced store. A namespaced store also needs the primary key or an index to lead with the namespace column, as <code>ainit_vectorstore_table</code> creates, or it keeps the exact search. The store reads the table's indexes with <code>SHOW CREATE TABLE</code> on its first filtered search. The engine keeps the answer for every store on it with the same table, embedding column, distance strategy and namespace column, so a store built per request does not read again. It reads again once <code>VECTOR_INDEX_REFRESH_SECONDS</code> (60, exported) have passed, and right after an index is applied or dropped through any store on the engine. If that read fails with a database error that the retry policy does not retry, such as a missing privilege, the store logs it once at INFO and runs the exact search. Without a filter or a usable index, a search runs the same single statement as before. The vector indexes guide has a new section on filtered search. It now gives the default beam size as 32, says that prefix columns come only from <code>prefix_columns</code> and that a key in <code>filter</code> is never one, and warns that building an index on a table that holds data blocks writes to it until the backfill ends.</li>
 <li><code>setup()</code> run by several processes at once now converges, as when pods restart into 0.6.0 together. On CockroachDB v25.4 a TTL change fails while another schema change runs on the same table. While one process's migration 2 backfills the items table, which takes longer the more items it holds, the others go on to change its TTL settings. That error was retried under the store's retry policy, for about a second by default, so their <code>setup()</code> could fail. <code>setup()</code> now reads each table's TTL settings first and changes them only when they differ, so the processes after the first change nothing. And the error now has a retry budget sized for schema changes: each TTL change retries it for up to ten minutes of wall time by default, as long as a <code>setup()</code> waits for another process's migration, so it also waits out a long backfill or vector index build. A <code>setup()</code> can wait one such budget per table whose TTL it changes. It logs a WARNING on the first retry and at most one a minute after that. The same budget applies to the store's <code>disable_ttl()</code> and <code>adisable_ttl()</code>, and to <code>enable_ttl()</code> and <code>disable_ttl()</code> on the checkpointers and their async forms. Its defaults are exported as <code>SCHEMA_CHANGE_BUSY_SECONDS</code> (600) and <code>SCHEMA_CHANGE_BUSY_MAX_BACKOFF</code> (3 seconds), and <code>schema_change_policy()</code> takes <code>seconds</code> and <code>max_backoff</code> and keeps a <code>RetryPolicy</code> subclass's <code>is_retryable</code> and <code>delay</code> overrides for every other error. Other errors keep the policy's own attempts and backoff, and <code>max_attempts=1</code> still turns every retry off.</li>
@@ -2688,7 +2714,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Row-level TTL on the checkpointers could delete values that an active thread still used. <code>enable_ttl()</code> expires each row by its own <code>created_at</code>. A blob row holds one channel version and is written once, so a channel that had not changed since an early step, such as a profile set on the first turn, kept its first blob row, which every newer checkpoint used. Once that row was older than the interval, the TTL job deleted it, and the value dropped out of the thread's state without an error. On an idle thread, blob rows could also expire before the checkpoint that used them. With TTL on, <code>put</code> and <code>aput</code> now bring <code>created_at</code> forward on the blob rows the new checkpoint uses but does not write, once they are older than a tenth of the interval (<code>TTL_REFRESH_FRACTION</code>, 10), in the same transaction as the checkpoint. <code>enable_ttl()</code> gives blob rows that tenth as a grace, <code>(created_at + interval + interval / 10)</code>, keeps checkpoints and writes at <code>(created_at + interval)</code>, stores months and years as days, 30 to a month and 365 to a year, since calendar months differ in length and no grace could cover them, and refuses an interval longer than 106,751 days, the longest duration CockroachDB keeps. When it turns TTL on or changes it, it first writes the new settings with TTL paused (<code>ttl_pause</code>), so nothing is deleted, and waits <code>TTL_STATE_CACHE_SECONDS</code> (10) plus <code>TTL_PAUSE_MARGIN_SECONDS</code> (5), or plus the retry policy's <code>attempt_timeout</code> when that is longer, so that every saver reads the new setting and the puts already under way finish; savers refresh while TTL is paused. Then it makes one pass, so threads idle at that moment are covered too: each blob row that checkpoints inside the interval use, and that is older than the newest of them by more than the window, is brought forward to now. Only rows left unchanged that long are rewritten, not the table. The pass reads every checkpoint once, <code>TTL_REFRESH_BATCH_SIZE</code> (500) at a time, changes at most <code>TTL_REFRESH_UPDATE_SIZE</code> (100) rows per <code>UPDATE</code>, each its own short statement under the retry policy's <code>ddl_attempt_timeout</code>, and logs at INFO when it starts and ends. Then it reads the setting again and resumes TTL, <code>checkpoint_blobs</code> last, unless another run has written a different setting meanwhile: it leaves the resume to that run and logs at INFO. CockroachDB may skip its next scheduled TTL job once after the resume, with "found a recent schema change", which delays deletion by one cron period. So whenever the setting changes, <code>enable_ttl()</code> blocks for about 15 seconds on a table of any size, plus the pass, the first call after upgrading included, and it returns at once when the same setting is in place and running; any other change makes the whole run, a longer interval too. A run that stops before it resumes TTL leaves it paused, which deletes nothing. One that stops during the resume leaves only <code>checkpoint_blobs</code> paused, so checkpoints and writes expire again while blob rows stay, which only leaves behind blob rows that no checkpoint uses. The next <code>enable_ttl()</code> finishes either, and a saver that finds TTL paused logs a WARNING once per process each time, saying to run <code>enable_ttl()</code> again if no run is under way. <code>disable_ttl()</code> and then <code>enable_ttl()</code> force a pass. If startup probes are tight, run <code>enable_ttl()</code> once from a single process or a one-off job before a rollout. Use one interval in every process, and change it from one process. So once <code>enable_ttl()</code> has run, a blob row expires no earlier than the newest checkpoint that uses it, and a thread expires once it has been idle for the interval. The savers read the TTL setting of <code>checkpoint_blobs</code> from the catalog on the first put that needs it, and again after <code>TTL_STATE_CACHE_SECONDS</code> (10) or right after their own <code>enable_ttl()</code> or <code>disable_ttl()</code>. Each attempt of a put decides again whether to refresh, so a retry made after the saver learns that TTL is on refreshes too. A TTL setting that <code>enable_ttl()</code> did not write turns the refresh off and is logged at INFO once per process. If that read fails with a database error that the retry policy does not retry, such as a missing privilege, puts go on without the refresh, and the saver logs a WARNING once. While TTL is on, a put that uses blob rows it does not write sends one more <code>UPDATE</code> in its transaction, and a blob row is rewritten at most once per tenth of the interval. Graphs that use <code>DeltaChannel</code> rebuild state from older checkpoints, which TTL still expires by age, so <code>get_delta_channel_history</code> now logs a WARNING, once per missing checkpoint and saver, when that history stops at a missing checkpoint before a snapshot. The checkpointer guide's TTL section says what TTL expires and covers both cases.</li>
 </ul>
 <h2 id="051-2026-10-28">[0.5.1] - 2026-10-28<a class="headerlink" href="#051-2026-10-28" title="Permanent link">&para;</a></h2>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A checkpointer or store could fail with <code>prepared statement "_pg3_N" does not exist</code> (SQLSTATE 26000) after a batch failed before its statements ran, even when the error that failed the batch was retryable. psycopg prepares a statement on its sixth run on a connection (<code>prepare_threshold=5</code>, the default), and in pipeline mode it records the statement as prepared before the server confirms it. When an earlier statement in the batch failed, such as BEGIN refused by CockroachDB's license limit, the server never prepared it, but psycopg kept using it. A checkpoint write then failed on its retry. A store read failed on that connection every time until the connection closed, so a pool could hand out the broken connection until it was replaced, by default within an hour. Statements sent in a pipeline are no longer prepared. Statements outside a pipeline, such as the checkpointers' reads on a pool or on a connection without <code>pipeline=True</code>, still are, and every connection keeps its own <code>prepare_threshold</code>.</li>
 <li><code>examples/long_term_memory.py</code> and the store guide no longer print pydantic serializer warnings. Their tools now annotate the runtime as <code>ToolRuntime[Context, dict]</code>. A plain <code>ToolRuntime</code> expects no context, and <code>ToolRuntime[Context]</code> fails on Python 3.10, which cannot fill in the default of the second type argument.</li>
@@ -2705,7 +2731,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Differences from PostgresStore: the puts and deletes of one batch commit in one transaction; every call retries transient errors under the store's <code>RetryPolicy</code>; a <code>CockroachDBStore</code> on a pool runs batches concurrently; putting an item again or deleting it removes its old vectors; a filter that compares with a number matches numeric values only (PostgresStore compares text), nested dictionaries match nested keys, and <code>$ne</code> matches items without the key; results with the same score or <code>updated_at</code> are ordered by namespace and key, so paging is stable; <code>table_name</code> and <code>schema</code> configure the tables (defaults <code>store</code>, <code>store_vectors</code> and <code>store_migrations</code> in <code>public</code>); a <code>query</code> on a store without <code>index</code> logs a WARNING and runs a plain search; after <code>setup()</code>, a changed <code>dims</code> or <code>distance_type</code> raises, and other partition sizes, or <code>flat</code> with an index present, log a WARNING; <code>disable_ttl()</code> and <code>adisable_ttl()</code> remove the table TTL setting, and <code>drop_vector_index()</code> and <code>adrop_vector_index()</code> drop the vector index so that <code>setup()</code> can build it again, for example with another distance; and there is no <code>deserializer=</code> argument, because psycopg decodes JSONB before the store sees it.</li>
 <li><code>examples/long_term_memory.py</code>, a LangGraph agent that saves a memory in one thread and recalls it in another, and a guide, an example page and an API page for the store in the documentation.</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>enable_ttl</code> and <code>disable_ttl</code> (and <code>aenable_ttl</code> and <code>adisable_ttl</code>) on the checkpointers no longer fail when several processes run them at once on CockroachDB v25.4. That version refuses to change a table's TTL settings while another schema change on it runs, with SQLSTATE 0A000, which was not retried. These TTL changes now retry that error under the saver's retry policy, even if its <code>retry_on</code> would refuse it; <code>max_attempts=1</code> turns this off. The code and phrase are exported as <code>SCHEMA_CHANGE_BUSY_SQLSTATE</code> and <code>SCHEMA_CHANGE_BUSY_MESSAGES</code>, with <code>is_schema_change_busy()</code> and <code>schema_change_policy()</code>.</li>
 <li>A checkpointer or store on one connection in pipeline mode (<code>pipe=</code>, or <code>from_conn_string(..., pipeline=True)</code>) could hang when a large write met a slow link, such as TLS to a distant cluster. psycopg's pipeline sync can leave the last bytes of a write unsent, so the server waited for them while the client waited for the server. The library now sends them before it waits. <code>CockroachDBSaver</code> and <code>AsyncCockroachDBSaver</code> had this since 0.2.0; <code>CockroachDBStore</code> and <code>AsyncCockroachDBStore</code> have the fix from the start. Pools, and single connections without a pipeline, were not affected.</li>
@@ -2715,7 +2741,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <ul>
 <li>Checkpointers on a psycopg_pool pool now run operations concurrently, each on its own pooled connection, so one saver can serve many agents, threads or tasks. Before, every operation in the process waited on one lock, which on a multi-region cluster capped a saver at a few operations per second. A saver on a single connection (including <code>pipeline=True</code>) still runs one operation at a time. Concurrency is bounded by the pool's <code>max_size</code>; when every connection is busy, operations wait for the pool (30 s by default) and a <code>PoolTimeout</code> is not retried. On a 9-node, 3-region CockroachDB cluster (Docker, with simulated cross-region latency and a stubbed model) with 16 LangGraph agents sharing one pooled saver, throughput went from 0.27 turns per second (median turn 55 s) in 0.4.0 to about 7.5 turns per second (median turn about 1.2 s) in 0.4.1.</li>
 </ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>put</code> with channel blobs, <code>put_writes</code> with several writes, and <code>delete_thread</code> now send BEGIN, their statements and COMMIT as one batch, so each write is saved completely or not at all, even when the caller is cancelled or fails partway. Before, an interrupted write could leave blob rows without their checkpoint, part of a task's pending writes (which LangGraph treats as a finished task), or a half-deleted thread. A write still takes one round trip, and CockroachDB can still retry it on the server. Single-statement writes are unchanged. Connections not in autocommit mode use psycopg's <code>conn.transaction()</code> (the docs already require <code>autocommit=True</code>).</li>
 <li>On a single connection that the caller also uses, a write made inside a transaction the caller opened joins it as a savepoint, so the caller's commit or rollback decides. The saver never rolls back a transaction it did not open, and an error inside the caller's transaction is raised at once, without retries, so the caller's own retry loop can restart the whole transaction.</li>
@@ -2743,7 +2769,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>postgresql://</code> and <code>cockroachdb://</code> URL spellings are normalized to the psycopg driver.</li>
 <li><code>examples/resilience.py</code>, end-to-end tests for every example, LangGraph checkpointer conformance tests, and integration tests that inject real CockroachDB faults.</li>
 </ul>
-<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Errors were classified by psycopg2's <code>pgcode</code>, which psycopg 3 does not set, and by words like "connection" and "timeout" in any exception. Missing tables and statement timeouts were retried.</li>
 <li>The vector store never applied its retry settings; chat history and both checkpointers had no retries.</li>
@@ -2780,7 +2806,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>batch_size</code> is capped at 16,383. Long id lists are split automatically.</li>
 </ul>
 <h2 id="030-2026-07-15">[0.3.0] - 2026-07-15<a class="headerlink" href="#030-2026-07-15" title="Permanent link">&para;</a></h2>
-<h3 id="fixed_5">Fixed<a class="headerlink" href="#fixed_5" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_6">Fixed<a class="headerlink" href="#fixed_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Hybrid search now actually executes. Setting <code>hybrid_search_config</code>
   previously had no effect: only vector similarity ran and the FTS half never
