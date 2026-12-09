@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Tested on CockroachDB v26.4. CI's main jobs now run on v26.4.1, next to the v25.4 minimum. On v26.4 a vector index that sets `min_partition_size` must set `max_partition_size` too, at least four times it: v26.4 enforces that ratio and rejects a minimum given alone (cockroachlabs/cockroach#13982). Earlier versions accept a minimum on its own. The vector index guide and the `CSPANNIndex` docstring now say so. The memory store's `cspann` setting already required both sizes.
 
+### Fixed
+
+- The logo in the docs header, the favicon and the README showed at about half size, because the image files were about twice as wide as the mark drawn in them. The files are now cropped to the mark.
+
 ## [0.6.0] - 2026-11-10
 
 ### Added
