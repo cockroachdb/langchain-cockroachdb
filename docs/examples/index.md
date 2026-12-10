@@ -58,6 +58,7 @@ All examples are available in the [`examples/`](https://github.com/cockroachdb/l
 | Example | Description | Features |
 |---------|-------------|----------|
 | [langfuse_tracing.py](../guides/langfuse.md) | Trace a retrieval agent with Langfuse | Retriever and model spans, sessions, scores |
+| [langsmith_tracing.py](../guides/langsmith.md) | Trace a retrieval agent with LangSmith | Retriever and model runs, threads, feedback, a direct search traced with `traceable` |
 
 ## Running Examples
 

@@ -56,6 +56,9 @@ python examples/multi_tenancy.py
 
 # Langfuse tracing - a retrieval agent, traced turn by turn
 python examples/langfuse_tracing.py
+
+# LangSmith tracing - the same agent, traced with LangChain's own platform
+python examples/langsmith_tracing.py
 ```
 
 ## Examples Overview
@@ -190,6 +193,19 @@ A retrieval agent on CockroachDB, traced with [Langfuse](https://langfuse.com):
 Needs the `langgraph` package: `pip install langgraph`. For real models and traces, also `pip install langfuse langchain langchain-openai`. When `OPENAI_API_KEY` or the Langfuse keys are in the environment the example uses them, so it calls OpenAI and sends traces.
 
 **Good for**: Seeing what a RAG agent retrieved and what each answer cost
+
+### 13. langsmith_tracing.py
+
+The same retrieval agent, traced with [LangSmith](https://smith.langchain.com):
+- Vector search and LangGraph conversation memory, both in CockroachDB
+- One trace per turn, showing the retriever call, the model call and what it cost
+- Turns grouped into a thread by the LangGraph `thread_id`, with a user, tags and feedback
+- A direct `asimilarity_search_with_score()` call, traced with the `traceable` decorator
+- Runs with no API keys: fake models, and tracing switched off
+
+Needs the `langgraph` package: `pip install langgraph`. For real models and traces, also `pip install -U langchain-openai "langsmith>=0.14.9"`, and set `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_AGENT_ID` and `LANGSMITH_AGENT_ENVIRONMENT`. When `OPENAI_API_KEY` or all four LangSmith settings are in the environment the example uses them, so it calls OpenAI and sends traces.
+
+**Good for**: Seeing a conversation's turns as one thread, and tracing a search LangChain does not trace
 
 ## Next Steps
 

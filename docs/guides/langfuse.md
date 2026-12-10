@@ -4,7 +4,7 @@
 
 Nothing in langchain-cockroachdb has to change for this. Langfuse listens on LangChain's callbacks, so a search made through a retriever (`vectorstore.as_retriever()`) shows up in the trace like any other retriever call. A direct call such as `asimilarity_search()` does not go through callbacks and is not traced. The checkpointer has no span of its own. What it loads from CockroachDB shows up as the earlier messages in the model call's input.
 
-This page is about tracing an application that uses CockroachDB. It does not cover Langfuse's own database.
+This page is about tracing an application that uses CockroachDB. It does not cover Langfuse's own database. For LangChain's own platform, see [Tracing with LangSmith](langsmith.md).
 
 ## What a trace looks like
 
