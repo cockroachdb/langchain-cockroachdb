@@ -19,6 +19,10 @@ LangGraph                       the whole turn
 
 The trace also carries a user id and tags, and LangSmith puts it in a thread with the other turns of the same conversation.
 
+Here is a conversation of three turns in LangSmith, with the second turn open:
+
+![A thread of three turns in LangSmith. The second turn is open and shows the answer node, the CockroachDB retriever and the ChatOpenAI call.](../assets/langsmith-thread.png)
+
 ## Installation
 
 ```bash
@@ -246,5 +250,13 @@ client.flush()
 ```bash
 python examples/langsmith_tracing.py
 ```
+
+On the agent's Tracing page in LangSmith, each turn is one trace:
+
+![The Tracing page in LangSmith, listing one trace per turn with its input, its output and how long it took.](../assets/langsmith-traces.png)
+
+The agent's overview adds up the traces, how long they took and what the model calls cost:
+
+![The agent's overview in LangSmith: trace count, latency, cost and spend by model.](../assets/langsmith-overview.png)
 
 The first run can be slow on a multi-region cluster, because `setup()` has to create the checkpoint tables. On a three-region test cluster it took a few minutes. Later runs take seconds.
