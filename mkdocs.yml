@@ -79,6 +79,7 @@ nav:
     - Async vs Sync: guides/async-vs-sync.md
     - Retries and Resilience: guides/resilience.md
     - Tracing with Langfuse: guides/langfuse.md
+    - Tracing with LangSmith: guides/langsmith.md
   - Examples:
     - Overview: examples/index.md
     - Basic Usage: examples/basic-usage.md

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A "Tracing with Langfuse" guide and `examples/langfuse_tracing.py`: a LangGraph agent with its vector search and its checkpointer on CockroachDB, traced with [Langfuse](https://langfuse.com). Each turn is a trace with the retriever call, the model call and its cost. The turns are grouped into a session and the last one is scored. The example runs without API keys, on fake models and with tracing off. Docs and example only; the library is unchanged.
+- A "Tracing with LangSmith" guide and `examples/langsmith_tracing.py`: the same LangGraph agent, traced with [LangSmith](https://smith.langchain.com). Tracing is switched on with environment variables, with no callback handler. Each turn is a trace with the retriever call, the model call and its cost. LangGraph's `thread_id` is also what LangSmith groups traces by, so the turns saved in CockroachDB show as one thread. The guide also covers feedback, tracing a direct `asimilarity_search_with_score()` call with `traceable`, and keeping inputs and outputs out of the traces. The example runs without API keys, on fake models and with tracing off. Docs and example only; the library is unchanged.
 
 ### Changed
 
