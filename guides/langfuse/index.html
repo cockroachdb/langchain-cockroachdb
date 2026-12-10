@@ -18,7 +18,7 @@
         <link rel="prev" href="../resilience/">
       
       
-        <link rel="next" href="../../examples/">
+        <link rel="next" href="../langsmith/">
       
       
         
@@ -1079,6 +1079,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../langsmith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracing with LangSmith
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1999,7 +2027,7 @@
 <h1 id="tracing-with-langfuse">Tracing with Langfuse<a class="headerlink" href="#tracing-with-langfuse" title="Permanent link">&para;</a></h1>
 <p><a href="https://langfuse.com">Langfuse</a> is an open source platform for tracing and evaluating LLM applications. When an application keeps its vectors and its conversation memory in CockroachDB through this package, Langfuse shows what each request did: the documents the retriever pulled out of CockroachDB, the prompt that went to the model, what the call cost, and which conversation it was part of.</p>
 <p>Nothing in langchain-cockroachdb has to change for this. Langfuse listens on LangChain's callbacks, so a search made through a retriever (<code>vectorstore.as_retriever()</code>) shows up in the trace like any other retriever call. A direct call such as <code>asimilarity_search()</code> does not go through callbacks and is not traced. The checkpointer has no span of its own. What it loads from CockroachDB shows up as the earlier messages in the model call's input.</p>
-<p>This page is about tracing an application that uses CockroachDB. It does not cover Langfuse's own database.</p>
+<p>This page is about tracing an application that uses CockroachDB. It does not cover Langfuse's own database. For LangChain's own platform, see <a href="../langsmith/">Tracing with LangSmith</a>.</p>
 <h2 id="what-a-trace-looks-like">What a trace looks like<a class="headerlink" href="#what-a-trace-looks-like" title="Permanent link">&para;</a></h2>
 <p>One turn of the agent built below shows up in Langfuse like this:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>LangGraph                       the whole turn

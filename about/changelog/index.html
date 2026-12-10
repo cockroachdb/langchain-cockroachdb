@@ -941,6 +941,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/langsmith/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracing with LangSmith
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2674,6 +2702,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A "Tracing with Langfuse" guide and <code>examples/langfuse_tracing.py</code>: a LangGraph agent with its vector search and its checkpointer on CockroachDB, traced with <a href="https://langfuse.com">Langfuse</a>. Each turn is a trace with the retriever call, the model call and its cost. The turns are grouped into a session and the last one is scored. The example runs without API keys, on fake models and with tracing off. Docs and example only; the library is unchanged.</li>
+<li>A "Tracing with LangSmith" guide and <code>examples/langsmith_tracing.py</code>: the same LangGraph agent, traced with <a href="https://smith.langchain.com">LangSmith</a>. Tracing is switched on with environment variables, with no callback handler. Each turn is a trace with the retriever call, the model call and its cost. LangGraph's <code>thread_id</code> is also what LangSmith groups traces by, so the turns saved in CockroachDB show as one thread. The guide also covers feedback, tracing a direct <code>asimilarity_search_with_score()</code> call with <code>traceable</code>, and keeping inputs and outputs out of the traces. The example runs without API keys, on fake models and with tracing off. Docs and example only; the library is unchanged.</li>
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
