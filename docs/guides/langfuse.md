@@ -19,6 +19,10 @@ LangGraph                       the whole turn
 
 The trace also carries a user id, tags, and a session id that ties it to the other turns of the same conversation.
 
+Here is the first turn in Langfuse, with the retriever selected:
+
+[![The first turn's trace in Langfuse. The tree shows the answer node, the CockroachDB retriever and the ChatOpenAI call, and the retriever's output shows the two documents read from CockroachDB.](../assets/langfuse-trace.png)](../assets/langfuse-trace.png)
+
 ## Installation
 
 ```bash
@@ -34,7 +38,8 @@ Langfuse reads its keys from the environment. Copy them from the project setting
 ```bash
 export LANGFUSE_PUBLIC_KEY="pk-lf-..."
 export LANGFUSE_SECRET_KEY="sk-lf-..."
-export LANGFUSE_BASE_URL="https://cloud.langfuse.com"  # US: https://us.cloud.langfuse.com, or your own host
+# US: https://us.cloud.langfuse.com, or your own host
+export LANGFUSE_BASE_URL="https://cloud.langfuse.com"
 export OPENAI_API_KEY="sk-..."
 export COCKROACHDB_URL="cockroachdb://root@localhost:26257/defaultdb?sslmode=disable"
 ```
@@ -159,6 +164,8 @@ async with AsyncCockroachDBSaver.from_conn_string(CONNECTION_STRING) as saver:
 
 The second question only makes sense with the first one in memory. The checkpointer reads it back from CockroachDB, and in Langfuse the two traces sit side by side in one session.
 
+[![A session in Langfuse with two traces. Each has the answer node, the CockroachDB retriever and the ChatOpenAI call.](../assets/langfuse-session.png)](../assets/langfuse-session.png)
+
 ## Scores
 
 A score attaches a rating to a trace, for example a thumbs-up from the person who asked. The handler remembers the id of the last trace it recorded:
@@ -177,6 +184,10 @@ langfuse.flush()
 ```
 
 Langfuse sends data in the background. A script that exits straight away can exit before the last batch has gone out, so call `flush()` before it ends. A long-running service does not need to.
+
+The score shows at the top of the trace. This is the second turn, with the model call selected. Its input holds the first answer, which the checkpointer read back from CockroachDB:
+
+[![The second turn's trace in Langfuse, with a user-feedback score of 1.00 at the top. The ChatOpenAI call's input shows the system prompt, the user message and the first answer.](../assets/langfuse-score.png)](../assets/langfuse-score.png)
 
 ## Trying it
 
