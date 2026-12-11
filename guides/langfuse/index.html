@@ -2036,6 +2036,8 @@
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    └── ChatOpenAI              the model call, with tokens and cost
 </code></pre></div>
 <p>The trace also carries a user id, tags, and a session id that ties it to the other turns of the same conversation.</p>
+<p>Here is the first turn in Langfuse, with the retriever selected:</p>
+<p><a href="../../assets/langfuse-trace.png"><img alt="The first turn's trace in Langfuse. The tree shows the answer node, the CockroachDB retriever and the ChatOpenAI call, and the retriever's output shows the two documents read from CockroachDB." src="../../assets/langfuse-trace.png" /></a></p>
 <h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>langchain-cockroachdb<span class="w"> </span>langgraph<span class="w"> </span>langfuse<span class="w"> </span>langchain<span class="w"> </span>langchain-openai
 </code></pre></div>
@@ -2044,9 +2046,10 @@
 <p>Langfuse reads its keys from the environment. Copy them from the project settings in <a href="https://cloud.langfuse.com">Langfuse Cloud</a> or in your own Langfuse deployment.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LANGFUSE_PUBLIC_KEY</span><span class="o">=</span><span class="s2">"pk-lf-..."</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LANGFUSE_SECRET_KEY</span><span class="o">=</span><span class="s2">"sk-lf-..."</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LANGFUSE_BASE_URL</span><span class="o">=</span><span class="s2">"https://cloud.langfuse.com"</span><span class="w">  </span><span class="c1"># US: https://us.cloud.langfuse.com, or your own host</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">COCKROACHDB_URL</span><span class="o">=</span><span class="s2">"cockroachdb://root@localhost:26257/defaultdb?sslmode=disable"</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># US: https://us.cloud.langfuse.com, or your own host</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LANGFUSE_BASE_URL</span><span class="o">=</span><span class="s2">"https://cloud.langfuse.com"</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">COCKROACHDB_URL</span><span class="o">=</span><span class="s2">"cockroachdb://root@localhost:26257/defaultdb?sslmode=disable"</span>
 </code></pre></div>
 <h2 id="build-the-agent">Build the agent<a class="headerlink" href="#build-the-agent" title="Permanent link">&para;</a></h2>
 <p>The snippets on this page use <code>await</code> at the top level, so run them in a notebook or in <code>python -m asyncio</code>. <code>examples/langfuse_tracing.py</code> has the same program as a script.</p>
@@ -2147,6 +2150,7 @@
 <a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"messages"</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
 </code></pre></div>
 <p>The second question only makes sense with the first one in memory. The checkpointer reads it back from CockroachDB, and in Langfuse the two traces sit side by side in one session.</p>
+<p><a href="../../assets/langfuse-session.png"><img alt="A session in Langfuse with two traces. Each has the answer node, the CockroachDB retriever and the ChatOpenAI call." src="../../assets/langfuse-session.png" /></a></p>
 <h2 id="scores">Scores<a class="headerlink" href="#scores" title="Permanent link">&para;</a></h2>
 <p>A score attaches a rating to a trace, for example a thumbs-up from the person who asked. The handler remembers the id of the last trace it recorded:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">langfuse</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_client</span>
@@ -2161,6 +2165,8 @@
 <a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="n">langfuse</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
 </code></pre></div>
 <p>Langfuse sends data in the background. A script that exits straight away can exit before the last batch has gone out, so call <code>flush()</code> before it ends. A long-running service does not need to.</p>
+<p>The score shows at the top of the trace. This is the second turn, with the model call selected. Its input holds the first answer, which the checkpointer read back from CockroachDB:</p>
+<p><a href="../../assets/langfuse-score.png"><img alt="The second turn's trace in Langfuse, with a user-feedback score of 1.00 at the top. The ChatOpenAI call's input shows the system prompt, the user message and the first answer." src="../../assets/langfuse-score.png" /></a></p>
 <h2 id="trying-it">Trying it<a class="headerlink" href="#trying-it" title="Permanent link">&para;</a></h2>
 <p><code>examples/langfuse_tracing.py</code> is the whole program. It runs with no keys at all: without a working <code>OPENAI_API_KEY</code> it uses fake models, and without Langfuse keys it skips tracing. It starts by printing whether tracing is on and which models it is using. With the keys set, the same script sends two traces in one session, scores the second, and prints a link to it.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>examples/langfuse_tracing.py
