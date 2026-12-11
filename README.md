@@ -139,11 +139,17 @@ See the [Long-Term Memory guide](https://cockroachdb.github.io/langchain-cockroa
 - Works with both SERIALIZABLE (default, recommended) and READ COMMITTED isolation
 - See the [Retries and Resilience guide](https://cockroachdb.github.io/langchain-cockroachdb/guides/resilience/)
 
+### Tracing
+- Works with LangSmith and Langfuse, with no change to the library
+- One trace per turn: the search against CockroachDB, the model call and what it cost
+- A conversation's turns are grouped under the thread id the checkpointer uses
+- See the [Tracing with LangSmith](https://cockroachdb.github.io/langchain-cockroachdb/guides/langsmith/) and [Tracing with Langfuse](https://cockroachdb.github.io/langchain-cockroachdb/guides/langfuse/) guides
+
 ### Developer Experience
 - Async-first design for high concurrency
 - Sync wrapper for simple scripts
 - Type-safe with full type hints
-- Comprehensive test suite (177 tests)
+- Unit tests, plus integration and end to end tests against real CockroachDB (v25.4 LTS and v26.4)
 
 ## Documentation
 
@@ -169,6 +175,8 @@ See the [Long-Term Memory guide](https://cockroachdb.github.io/langchain-cockroa
 - [LangGraph Long-Term Memory](https://cockroachdb.github.io/langchain-cockroachdb/guides/long-term-memory/)
 - [Async vs Sync](https://cockroachdb.github.io/langchain-cockroachdb/guides/async-vs-sync/)
 - [Retries and Resilience](https://cockroachdb.github.io/langchain-cockroachdb/guides/resilience/)
+- [Tracing with Langfuse](https://cockroachdb.github.io/langchain-cockroachdb/guides/langfuse/)
+- [Tracing with LangSmith](https://cockroachdb.github.io/langchain-cockroachdb/guides/langsmith/)
 
 ## Examples
 
@@ -185,6 +193,9 @@ See the [Long-Term Memory guide](https://cockroachdb.github.io/langchain-cockroa
 - [`memory_reconciliation.py`](https://github.com/cockroachdb/langchain-cockroachdb/blob/main/examples/memory_reconciliation.py) - Keeping memories true: reconcile, history, confirm and conditional writes
 - [`multi_tenancy.py`](https://github.com/cockroachdb/langchain-cockroachdb/blob/main/examples/multi_tenancy.py) - Namespace-based multi-tenancy
 - [`retry_configuration.py`](https://github.com/cockroachdb/langchain-cockroachdb/blob/main/examples/retry_configuration.py) - Configuration patterns
+- [`resilience.py`](https://github.com/cockroachdb/langchain-cockroachdb/blob/main/examples/resilience.py) - Real CockroachDB errors injected while the library retries
+- [`langfuse_tracing.py`](https://github.com/cockroachdb/langchain-cockroachdb/blob/main/examples/langfuse_tracing.py) - A retrieval agent traced with Langfuse
+- [`langsmith_tracing.py`](https://github.com/cockroachdb/langchain-cockroachdb/blob/main/examples/langsmith_tracing.py) - A retrieval agent traced with LangSmith
 
 ## Development
 
